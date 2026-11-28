@@ -10,7 +10,7 @@ const eventNotFoundMsg string = "event not found"
 
 const ValidateEventsErrMsg string = "events is invalid"
 
-func validateEvents(e map[string]*events.Event)error {
+func validateEvents(e map[string]*events.Event) error {
 	validationErr := errors.New(ValidateEventsErrMsg)
 	if e == nil {
 		return validationErr

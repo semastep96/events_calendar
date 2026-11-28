@@ -20,7 +20,6 @@ type Reminder struct {
 
 var MessageValidationError error = errors.New("Message is invalid")
 
-
 func NewReminder(message string, at time.Time, notifier Notifier) (*Reminder, error) {
 	if !validations.ValidateMessage(message) {
 		return nil, MessageValidationError

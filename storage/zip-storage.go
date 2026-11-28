@@ -14,7 +14,7 @@ type ZipStorage struct {
 
 const EmptyZipMsg string = "архив пуст"
 const zipDataFileName string = "data"
-const badZipMsg string = "архив не содержит файл - " + zipDataFileName 
+const badZipMsg string = "архив не содержит файл - " + zipDataFileName
 const badZipData string = "ошибка чтения файла " + zipDataFileName
 
 func NewZip(filename string) *ZipStorage {
@@ -47,7 +47,9 @@ func (s *ZipStorage) Load() ([]byte, error) {
 	}
 	defer r.Close()
 
-	if len(r.File) == 0 {return nil, errors.New(EmptyZipMsg)}
+	if len(r.File) == 0 {
+		return nil, errors.New(EmptyZipMsg)
+	}
 
 	var file *zip.File
 
@@ -65,8 +67,7 @@ func (s *ZipStorage) Load() ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", badZipData, err)
 	}
-	defer data.Close() 
-
+	defer data.Close()
 
 	return io.ReadAll(data)
 }

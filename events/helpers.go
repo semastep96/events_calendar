@@ -6,7 +6,6 @@ const titleValidationErrMsg string = "ошибка при проверке за�
 const dateErrMsg string = "неверный формат даты"
 const eventValidationErrMsg string = "event is invalid"
 
-
 func getNewId() string {
 	return uuid.New().String()
 }
